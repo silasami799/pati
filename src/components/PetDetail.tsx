@@ -1,4 +1,3 @@
-import * as WebBrowser from 'expo-web-browser';
 import { useEffect, useRef, useState } from 'react';
 import {
   Alert, BackHandler, FlatList, Pressable, StyleSheet, Text, TextInput, View,
@@ -8,7 +7,6 @@ import {
   addDaysISO, ageText, daysBetween, formatDate, parseDate, todayISO,
 } from '../age';
 import { colors, radius } from '../colors';
-import { STORE_NAME, STORE_URL } from '../config';
 import {
   CareItem, Food, Pet, PetInput, addCareItem, deleteCareItem, getCareItems,
   getFood, getPet, saveFood, toggleCareItem, updatePet,
@@ -18,6 +16,7 @@ import {
   testNotification,
 } from '../notifications';
 import { fieldsFor, parseExtras } from '../petOptions';
+import { openStore, STORE_PATH_BY_TYPE } from '../store';
 import PetForm from './PetForm';
 import PetPhotoPicker from './PetPhotoPicker';
 import StoreBubble from './StoreBubble';
@@ -46,18 +45,6 @@ const NO_PERMISSION_BODY =
 
 function foodRunoutISO(bagGrams: number, dailyGrams: number, startISO: string) {
   return addDaysISO(startISO, Math.floor(bagGrams / dailyGrams));
-}
-
-async function openStore() {
-  if (!STORE_URL) {
-    Alert.alert(STORE_NAME + ' yakında açılıyor 🛍️', 'Çok yakında burada olacak.');
-    return;
-  }
-  try {
-    await WebBrowser.openBrowserAsync(STORE_URL);
-  } catch (e) {
-    Alert.alert('Mağaza şu an açılamadı', 'Lütfen daha sonra tekrar dene.');
-  }
 }
 
 export default function PetDetail({ pet, onBack }: { pet: Pet; onBack: () => void }) {
@@ -352,7 +339,10 @@ export default function PetDetail({ pet, onBack }: { pet: Pet; onBack: () => voi
             {food ? 'Yeni torba aldım / güncelle' : 'Mama takibini başlat'}
           </Text>
         </Pressable>
-        <Pressable style={s.storeBtn} onPress={openStore}>
+        <Pressable
+          style={s.storeBtn}
+          onPress={() => openStore(STORE_PATH_BY_TYPE[current.type])}
+        >
           <Text style={s.storeText}>🛒 Mağazaya git</Text>
         </Pressable>
       </View>
