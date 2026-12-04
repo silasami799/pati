@@ -1,56 +1,61 @@
-# Welcome to your Expo app 👋
+🐾 Pati – Pet Care Management App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Pati is a mobile pet care management application designed to help pet owners organize and track their pets’ daily health and care routines.
 
-## Get started
+The goal of Pati is to make pet care easier by bringing essential information, health records, and reminders together in one place.
 
-1. Install dependencies
+✨ Planned Features
 
-   ```bash
-   npm install
-   ```
+* Pet Profiles: Create and manage individual profiles for pets.
+* Vaccination Tracking: Record vaccination dates and monitor upcoming vaccinations.
+* Veterinary Appointments: Keep track of veterinary visits and health records.
+* Food Tracking: Monitor pet food information and feeding routines.
+* Smart Notifications: Receive reminders for important care activities.
+* Health Management: Keep essential pet health information organized.
 
-2. Start the app
+🛠️ Tech Stack
 
-   ```bash
-   npx expo start
-   ```
+* React Native
+* Expo
+* TypeScript
+* SQLite / Local Database
+* Expo Notifications
 
-In the output, you'll find options to open the app in a
+📱 Project Status
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+Pati is currently under active development.
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+The application is being built step by step, with a focus on usability, reliable data management, and a simple user experience.
 
-## Get a fresh project
+🎯 Project Goals
 
-When you're ready, run:
+* Build a practical pet care management solution.
+* Improve mobile application development skills.
+* Implement local data storage and notification functionality.
+* Develop a clean and user-friendly interface.
 
-```bash
-npm run reset-project
-```
+🚀 Getting Started
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+Clone the repository:
 
-### Other setup steps
+git clone https://github.com/YOUR_USERNAME/pati-pet-care.git
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+Navigate to the project directory:
 
-## Learn more
+cd pati-pet-care
 
-To learn more about developing your project with Expo, look at the following resources:
+Install dependencies:
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+npm install
 
-## Join the community
+Start the Expo development server:
 
-Join our community of developers creating universal apps.
+npx expo start
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+👩‍💻 Developer
+
+Developed as an independent mobile application project.
+
+⸻
+
+Pati – Making pet care easier, one paw at a time. 🐾
