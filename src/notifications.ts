@@ -30,6 +30,16 @@ export async function setupNotifications(): Promise<boolean> {
   }
 }
 
+// İzin isteme penceresi açmadan sadece mevcut izne bakar
+async function hasPermission(): Promise<boolean> {
+  try {
+    const p = await Notifications.getPermissionsAsync();
+    return p.status === 'granted';
+  } catch (e) {
+    return false;
+  }
+}
+
 function atNine(iso: string, daysBefore: number): Date {
   const p = iso.split('-');
   return new Date(
@@ -51,14 +61,16 @@ export async function cancelCareReminders(id: number) {
   }
 }
 
+// true: hatırlatmalar kuruldu (ya da tarih geçmişti), false: izin yok / hata
 export async function scheduleCareReminders(
   id: number,
   kind: string,
   title: string,
   dueISO: string
-) {
+): Promise<boolean> {
   try {
     await cancelCareReminders(id);
+    if (!(await hasPermission())) return false;
     const now = new Date();
     const plan = [
       { suffix: 'before', days: 1, text: 'Yarın: ' },
@@ -81,8 +93,54 @@ export async function scheduleCareReminders(
         });
       }
     }
+    return true;
   } catch (e) {
-    // bildirim kurulamazsa uygulama çalışmaya devam etsin
+    return false;
+  }
+}
+
+export async function cancelFoodReminders(petId: number) {
+  try {
+    await Notifications.cancelScheduledNotificationAsync('food-' + petId + '-warn');
+    await Notifications.cancelScheduledNotificationAsync('food-' + petId + '-out');
+  } catch (e) {
+    // sorun yok
+  }
+}
+
+export async function scheduleFoodReminders(
+  petId: number,
+  petName: string,
+  runoutISO: string
+): Promise<boolean> {
+  try {
+    await cancelFoodReminders(petId);
+    if (!(await hasPermission())) return false;
+    const now = new Date();
+    const plan = [
+      { suffix: 'warn', days: 3, text: ' için mama 3 gün sonra bitiyor' },
+      { suffix: 'out', days: 0, text: ' için mama bugün bitiyor' },
+    ];
+    for (const p of plan) {
+      const when = atNine(runoutISO, p.days);
+      if (when.getTime() > now.getTime()) {
+        await Notifications.scheduleNotificationAsync({
+          identifier: 'food-' + petId + '-' + p.suffix,
+          content: {
+            title: 'Mama hatırlatması',
+            body: petName + p.text,
+          },
+          trigger: {
+            type: Notifications.SchedulableTriggerInputTypes.DATE,
+            date: when,
+            channelId: 'default',
+          },
+        });
+      }
+    }
+    return true;
+  } catch (e) {
+    return false;
   }
 }
 
