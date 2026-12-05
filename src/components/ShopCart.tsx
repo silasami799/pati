@@ -1,14 +1,17 @@
 import { Image } from 'expo-image';
 import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import { colors, radius } from '../colors';
-import { FREE_SHIPPING_OVER } from '../config';
+import { FREE_SHIPPING_OVER, PREMIUM_FREE_SHIPPING } from '../config';
+import { usePlan } from '../premium';
 import { calcTotals, formatPrice } from '../shop/products';
 import { changeQty, clearCart, useShop } from '../shop/shopStore';
 
 // Ara toplam, kargo ve genel toplam kutusu (sepet ve ödeme ekranında ortak)
 export function Totals() {
   const shop = useShop();
-  const t = calcTotals(shop.cart.map((l) => ({ price: l.product.price, qty: l.qty })));
+  const plan = usePlan();
+  const premiumShip = PREMIUM_FREE_SHIPPING && plan.premium;
+  const t = calcTotals(shop.cart.map((l) => ({ price: l.product.price, qty: l.qty })), premiumShip);
   return (
     <View style={s.totals}>
       <View style={s.totalRow}>
@@ -17,7 +20,7 @@ export function Totals() {
       </View>
       <View style={s.totalRow}>
         <Text style={s.label}>Kargo</Text>
-        <Text style={s.value}>{t.shipping === 0 ? 'Ücretsiz' : formatPrice(t.shipping)}</Text>
+        <Text style={s.value}>{t.shipping === 0 ? (premiumShip ? 'Ücretsiz (Premium)' : 'Ücretsiz') : formatPrice(t.shipping)}</Text>
       </View>
       {t.shipping > 0 ? (
         <Text style={s.freeHint}>{formatPrice(FREE_SHIPPING_OVER)} üzeri siparişlerde kargo ücretsiz</Text>

@@ -39,6 +39,15 @@ export type Food = {
   startDate: string;
 };
 
+export type PetDoc = {
+  id: number;
+  petId: number;
+  title: string;
+  category: string;
+  photo: string;
+  date: string;
+};
+
 export type WeightEntry = {
   id: number;
   petId: number;
@@ -62,6 +71,10 @@ db.execSync(
 
 db.execSync(
   'CREATE TABLE IF NOT EXISTS weights (id INTEGER PRIMARY KEY AUTOINCREMENT, petId INTEGER NOT NULL, kg REAL NOT NULL, date TEXT NOT NULL);'
+);
+
+db.execSync(
+  'CREATE TABLE IF NOT EXISTS documents (id INTEGER PRIMARY KEY AUTOINCREMENT, petId INTEGER NOT NULL, title TEXT NOT NULL, category TEXT NOT NULL, photo TEXT NOT NULL, date TEXT NOT NULL);'
 );
 
 function addColumnIfMissing(table: string, column: string, definition: string) {
@@ -109,6 +122,7 @@ export function deletePet(id: number) {
   db.runSync('DELETE FROM care_items WHERE petId = ?', [id]);
   db.runSync('DELETE FROM food_stock WHERE petId = ?', [id]);
   db.runSync('DELETE FROM weights WHERE petId = ?', [id]);
+  db.runSync('DELETE FROM documents WHERE petId = ?', [id]);
   db.runSync('DELETE FROM pets WHERE id = ?', [id]);
 }
 
@@ -177,4 +191,36 @@ export function addWeight(petId: number, kg: number, date: string) {
 
 export function deleteWeight(id: number) {
   db.runSync('DELETE FROM weights WHERE id = ?', [id]);
+}
+
+// Belgeler (tahlil, reçete, aşı kartı fotoğrafları): en yeni üstte
+export function getDocs(petId: number): PetDoc[] {
+  return db.getAllSync<PetDoc>('SELECT * FROM documents WHERE petId = ? ORDER BY id DESC', [
+    petId,
+  ]);
+}
+
+export function addDoc(
+  petId: number,
+  title: string,
+  category: string,
+  photo: string,
+  date: string
+) {
+  db.runSync(
+    'INSERT INTO documents (petId, title, category, photo, date) VALUES (?, ?, ?, ?, ?)',
+    [petId, title, category, photo, date]
+  );
+}
+
+export function deleteDoc(id: number) {
+  db.runSync('DELETE FROM documents WHERE id = ?', [id]);
+}
+
+export function countDocs(petId: number): number {
+  const row = db.getFirstSync<{ n: number }>(
+    'SELECT COUNT(*) AS n FROM documents WHERE petId = ?',
+    [petId]
+  );
+  return row ? row.n : 0;
 }

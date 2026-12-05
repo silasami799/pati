@@ -19,7 +19,6 @@ import { fieldsFor, parseExtras } from '../petOptions';
 import { openStore, STORE_PATH_BY_TYPE } from '../store';
 import PetForm from './PetForm';
 import PetPhotoPicker from './PetPhotoPicker';
-import StoreBubble from './StoreBubble';
 import WeightSection from './WeightSection';
 
 const KINDS = ['Aşı', 'İlaç', 'Randevu'];
@@ -405,7 +404,7 @@ export default function PetDetail({ pet, onBack }: { pet: Pet; onBack: () => voi
   );
 
   return (
-    <SafeAreaView style={s.container}>
+    <SafeAreaView style={s.container} edges={['top']}>
       <FlatList
         data={upcoming}
         keyExtractor={(i) => String(i.id)}
@@ -415,7 +414,6 @@ export default function PetDetail({ pet, onBack }: { pet: Pet; onBack: () => voi
         ListFooterComponent={footer}
         renderItem={({ item }) => renderCare(item)}
       />
-      <StoreBubble />
     </SafeAreaView>
   );
 }

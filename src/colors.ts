@@ -1,17 +1,28 @@
+// DostiGo tasarım renkleri
 export const colors = {
-  // Senin renklerin
-  primary: '#344b3d', // koyu adaçayı: başlıklar, ana butonlar
-  background: '#f7f5ef', // kırık beyaz: ekran arka planı
-  accent: '#c78368', // terracotta: imza renk
-  secondary: '#8a9b83', // açık adaçayı: yardımcı renk
+  primary: '#F2643D', // DostiGo turuncusu: ana butonlar, logo (ikonla aynı)
+  primaryDark: '#C94A27',
+  background: '#FBF7F1', // sıcak krem: ekran zemini
+  accent: '#1E6F6A', // yeşil: ikinci vurgu rengi
+  accentRed: '#C62F2F',
+  secondary: '#FFB59D',
 
-  // Bu renklerden türetilen yardımcı tonlar
-  surface: '#ffffff', // kart ve kutu zemini
-  border: '#e2ded0', // ince çerçeveler
-  text: '#26332b', // normal yazı
-  textMuted: '#66756b', // soluk yazı
-  onPrimary: '#f7f5ef', // koyu butonların üstündeki yazı
-  danger: '#b3382c', // uyarı ve gecikme kırmızısı
+  surface: '#FFFFFF',
+  border: '#E8DED4',
+  text: '#2B2A28',
+  textMuted: '#6B6560',
+  onPrimary: '#FFFFFF',
+  danger: '#C62F2F',
+
+  // balon zeminleri
+  mint: '#E3F1EE',
+  peach: '#FFEBDD',
+  butter: '#FFF3CC',
+  lilac: '#ECE8F8',
+  sand: '#F3EEE7',
+  ink: '#1E3F3C',
+  gold: '#F5C25B',
+  purple: '#5B4BA8',
 };
 
 export const radius = { s: 10, m: 14, l: 20 };

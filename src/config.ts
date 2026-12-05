@@ -15,6 +15,27 @@ export const SUPABASE_HEADERS: Record<string, string> = SUPABASE_ANON_KEY
   : {};
 
 // Kargo: bu tutarın altındaki siparişlerde kargo ücreti eklenir.
-// supabase/functions/create-payment/index.ts içindeki değerlerle AYNI olmalı.
+// Supabase'deki create-payment fonksiyonundaki değerlerle AYNI olmalı.
 export const SHIPPING_FEE = 49.9;
 export const FREE_SHIPPING_OVER = 500;
+
+// SATICI BİLGİLERİ: sözleşme metinlerinde görünür.
+// Canlıya çıkmadan önce MUTLAKA gerçek bilgilerinle doldur.
+export const SELLER_NAME = 'Sıla Sami';
+export const SELLER_ADDRESS = 'SATICI ADRESİ';
+export const SELLER_TAX = 'VERGİ DAİRESİ / VERGİ NO';
+export const SELLER_EMAIL = 'sila.sami@outlook.com';
+export const SELLER_PHONE = '0 (xxx) xxx xx xx';
+
+// MAĞAZA GÖRÜNÜRLÜĞÜ: false iken mağazayı sadece OWNER_EMAILS listesindeki hesaplar görür,
+// diğer kullanıcılar "Mağaza yakında" yazısını görür. Mağazayı açarken true yap.
+export const STORE_PUBLIC = false;
+export const OWNER_EMAILS = ['sila.sami@outlook.com'];
+
+// Premium üyelere ücretsiz kargo: create-payment fonksiyonu da güncellendikten sonra true yap
+// (supabase/PREMIUM-KARGO.md dosyasındaki adımlar).
+export const PREMIUM_FREE_SHIPPING = false;
+
+// Premium fiyatları (ekranlarda gösterim; gerçek satış Google Play Console'daki fiyattır)
+export const PREMIUM_MONTHLY_PRICE = '79,99 ₺';
+export const PREMIUM_YEARLY_PRICE = '599,99 ₺';

@@ -8,11 +8,13 @@ import { colors, radius } from '../colors';
 import { STORE_NAME } from '../config';
 import { IS_DEMO, PET_TYPES, Product, formatPrice, getProducts } from '../shop/products';
 import { addToCart, closeShop, toggleFavorite, useShop } from '../shop/shopStore';
+import { useStoreAccess } from '../shop/access';
 import ShopCart from './ShopCart';
 import ShopCheckout from './ShopCheckout';
+import ShopOrders from './ShopOrders';
 import ShopProduct from './ShopProduct';
 
-type ViewName = 'shop' | 'product' | 'cart' | 'checkout' | 'done';
+type ViewName = 'shop' | 'product' | 'cart' | 'checkout' | 'done' | 'orders';
 
 const TITLES: Record<ViewName, string> = {
   shop: STORE_NAME,
@@ -20,10 +22,12 @@ const TITLES: Record<ViewName, string> = {
   cart: 'Sepetim',
   checkout: 'Ödeme',
   done: 'Sipariş',
+  orders: 'Siparişlerim',
 };
 
 export default function ShopModal() {
   const shop = useShop();
+  const storeAccess = useStoreAccess();
   const [view, setView] = useState<ViewName>('shop');
   const [selected, setSelected] = useState<Product | null>(null);
   const [doneKind, setDoneKind] = useState<'demo' | 'paid'>('demo');
@@ -51,8 +55,8 @@ export default function ShopModal() {
     setView('shop');
     setFilter(shop.category ?? 'Tümü');
     setOnlyFav(false);
-    if (products.length === 0) loadProducts();
-  }, [shop.open]);
+    if (storeAccess && products.length === 0) loadProducts();
+  }, [shop.open, storeAccess]);
 
   const cartCount = shop.cart.reduce((n, l) => n + l.qty, 0);
 
@@ -64,7 +68,7 @@ export default function ShopModal() {
 
   const goBack = () => {
     if (view === 'shop' || view === 'done') closeShop();
-    else if (view === 'product' || view === 'cart') setView('shop');
+    else if (view === 'product' || view === 'cart' || view === 'orders') setView('shop');
     else if (view === 'checkout') setView('cart');
   };
 
@@ -118,9 +122,14 @@ export default function ShopModal() {
             </Pressable>
           ))}
         </ScrollView>
-        <Pressable onPress={() => setOnlyFav(!onlyFav)} style={[s.chip, onlyFav && s.chipOn]}>
-          <Text style={onlyFav ? s.chipTextOn : s.chipText}>{onlyFav ? '❤️ Favoriler' : '🤍 Favoriler'}</Text>
-        </Pressable>
+        <View style={s.chipRow}>
+          <Pressable onPress={() => setOnlyFav(!onlyFav)} style={[s.chip, onlyFav && s.chipOn]}>
+            <Text style={onlyFav ? s.chipTextOn : s.chipText}>{onlyFav ? '❤️ Favoriler' : '🤍 Favoriler'}</Text>
+          </Pressable>
+          <Pressable onPress={() => setView('orders')} style={s.chip}>
+            <Text style={s.chipText}>📦 Siparişlerim</Text>
+          </Pressable>
+        </View>
       </View>
 
       {loading ? (
@@ -161,6 +170,11 @@ export default function ShopModal() {
           ? 'Gerçek ödeme bağlanınca burada siparişin onaylanacak.'
           : 'Ödemen onaylandı. Siparişin hazırlanıp kargoya verilecek.'}
       </Text>
+      {doneKind === 'paid' ? (
+        <Pressable style={s.outlineBtn} onPress={() => setView('orders')}>
+          <Text style={s.outlineText}>Siparişlerime git</Text>
+        </Pressable>
+      ) : null}
       <Pressable style={s.outlineBtn} onPress={() => setView('shop')}>
         <Text style={s.outlineText}>Alışverişe devam et</Text>
       </Pressable>
@@ -184,16 +198,28 @@ export default function ShopModal() {
             ) : null}
           </Pressable>
         </View>
-        {IS_DEMO ? <Text style={s.demo}>Demo mod: örnek ürünler, gerçek ödeme alınmaz</Text> : null}
+        {!storeAccess ? (
+          <View style={s.center}>
+            <Text style={s.bigEmoji}>🛍️</Text>
+            <Text style={s.doneTitle}>Mağaza çok yakında</Text>
+            <Text style={s.doneText}>
+              Dostuna uygun mama, oyuncak ve bakım ürünleri için mağazamızı hazırlıyoruz. Açıldığında buradan alışveriş yapabileceksin.
+            </Text>
+            <Pressable style={s.outlineBtn} onPress={closeShop}>
+              <Text style={s.outlineText}>Tamam</Text>
+            </Pressable>
+          </View>
+        ) : null}
+        {storeAccess && IS_DEMO ? <Text style={s.demo}>Demo mod: örnek ürünler, gerçek ödeme alınmaz</Text> : null}
 
-        {view === 'shop' && shopView}
-        {view === 'product' && selected ? (
+        {storeAccess && view === 'shop' && shopView}
+        {storeAccess && view === 'product' && selected ? (
           <ShopProduct product={selected} onOpenCart={() => setView('cart')} />
         ) : null}
-        {view === 'cart' && (
+        {storeAccess && view === 'cart' && (
           <ShopCart onCheckout={() => setView('checkout')} onBrowse={() => setView('shop')} />
         )}
-        {view === 'checkout' && (
+        {storeAccess && view === 'checkout' && (
           <ShopCheckout
             onDone={(kind) => {
               setDoneKind(kind);
@@ -201,7 +227,8 @@ export default function ShopModal() {
             }}
           />
         )}
-        {view === 'done' && doneView}
+        {storeAccess && view === 'orders' && <ShopOrders onBrowse={() => setView('shop')} />}
+        {storeAccess && view === 'done' && doneView}
       </SafeAreaView>
     </Modal>
   );
@@ -235,7 +262,7 @@ const s = StyleSheet.create({
   badgeText: { color: '#fff', fontSize: 11, fontWeight: '700' },
   demo: { textAlign: 'center', color: colors.textMuted, fontSize: 12, marginBottom: 4 },
   filters: { paddingHorizontal: 16, gap: 8, marginBottom: 8 },
-  chipRow: { gap: 8 },
+  chipRow: { flexDirection: 'row', gap: 8 },
   chip: {
     alignSelf: 'flex-start',
     paddingVertical: 7,

@@ -2,7 +2,7 @@ import * as SQLite from 'expo-sqlite';
 import { useSyncExternalStore } from 'react';
 import type { Product } from './products';
 
-// Favoriler, sepet ve adres telefonda saklanır (uygulama kapansa da kalır)
+// Favoriler, sepet, adres ve sipariş numaraları telefonda saklanır (uygulama kapansa da kalır)
 const db = SQLite.openDatabaseSync('shop.db');
 db.execSync('CREATE TABLE IF NOT EXISTS kv (key TEXT PRIMARY KEY, value TEXT NOT NULL);');
 
@@ -44,6 +44,7 @@ type State = {
   favorites: string[];
   cart: CartLine[];
   address: Address;
+  orderIds: string[];
 };
 
 let state: State = {
@@ -52,6 +53,7 @@ let state: State = {
   favorites: load<string[]>('favorites', []),
   cart: load<CartLine[]>('cart', []),
   address: load<Address>('address', EMPTY_ADDRESS),
+  orderIds: load<string[]>('orderIds', []),
 };
 
 const listeners = new Set<() => void>();
@@ -113,4 +115,12 @@ export function clearCart() {
 export function saveAddress(address: Address) {
   save('address', address);
   setState({ address });
+}
+
+// Verilen siparişin numarasını telefona kaydeder ("Siparişlerim" ekranı bununla çalışır)
+export function rememberOrder(id: string) {
+  if (state.orderIds.includes(id)) return;
+  const orderIds = [id, ...state.orderIds].slice(0, 50);
+  save('orderIds', orderIds);
+  setState({ orderIds });
 }

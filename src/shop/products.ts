@@ -66,8 +66,8 @@ export function formatPrice(price: number, currency = 'TRY') {
   return currency === 'TRY' ? text + ' ₺' : text + ' ' + currency;
 }
 
-export function calcTotals(lines: { price: number; qty: number }[]) {
+export function calcTotals(lines: { price: number; qty: number }[], freeShipping = false) {
   const subtotal = lines.reduce((n, l) => n + l.price * l.qty, 0);
-  const shipping = subtotal === 0 || subtotal >= FREE_SHIPPING_OVER ? 0 : SHIPPING_FEE;
+  const shipping = freeShipping || subtotal === 0 || subtotal >= FREE_SHIPPING_OVER ? 0 : SHIPPING_FEE;
   return { subtotal, shipping, total: subtotal + shipping };
 }
