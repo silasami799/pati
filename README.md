@@ -1,61 +1,86 @@
-🐾 Pati – Pet Care Management App
+# 🐾 DostiGo – Pet Care App
 
-Pati is a mobile pet care management application designed to help pet owners organize and track their pets’ daily health and care routines.
+DostiGo is a mobile app for pet owners in Türkiye. It keeps your pet's daily care, health records and reminders in one place.
 
-The goal of Pati is to make pet care easier by bringing essential information, health records, and reminders together in one place.
+Website: https://dostigo.netlify.app
+Google Play: closed testing in progress
 
-✨ Planned Features
+## Features
 
-* Pet Profiles: Create and manage individual profiles for pets.
-* Vaccination Tracking: Record vaccination dates and monitor upcoming vaccinations.
-* Veterinary Appointments: Keep track of veterinary visits and health records.
-* Food Tracking: Monitor pet food information and feeding routines.
-* Smart Notifications: Receive reminders for important care activities.
-* Health Management: Keep essential pet health information organized.
+- **Pet profiles:** create and manage profiles for each of your pets.
+- **Vaccination tracking:** record vaccine dates and see upcoming ones.
+- **Vet visits and health records:** keep appointments, medicines and notes together.
+- **Food tracking:** track food information and feeding routines.
+- **Smart notifications:** reminders for important care activities.
+- **Accounts:** sign up, sign in and delete your account from inside the app.
+- **Premium (coming soon):** more pets, an ad-free experience and extra benefits.
+- **DostiGo AI (coming soon):** an assistant for pet care questions.
+- **Store (coming soon):** food, toys and care products.
 
-🛠️ Tech Stack
+## Tech Stack
 
-* React Native
-* Expo
-* TypeScript
-* SQLite / Local Database
-* Expo Notifications
+- React Native with Expo (SDK 58) and expo-router
+- TypeScript
+- Supabase (authentication, database, Edge Functions)
+- Local SQLite storage for pet data, photos and documents
+- Expo Notifications
+- EAS Build for Android releases
 
-📱 Project Status
+## Project Structure
 
-Pati is currently under active development.
+    src/app          screens and navigation (expo-router)
+    src/components   shared UI components
+    src/shop         store, cart and payment logic
+    src/config.ts    app settings and feature flags
+    src/colors.ts    brand colors
+    supabase         Edge Functions and SQL migrations
+    site             website and legal pages
+    play-store       Google Play listing assets and texts
 
-The application is being built step by step, with a focus on usability, reliable data management, and a simple user experience.
-
-🎯 Project Goals
-
-* Build a practical pet care management solution.
-* Improve mobile application development skills.
-* Implement local data storage and notification functionality.
-* Develop a clean and user-friendly interface.
-
-🚀 Getting Started
+## Getting Started
 
 Clone the repository:
 
-git clone https://github.com/YOUR_USERNAME/pati-pet-care.git
-
-Navigate to the project directory:
-
-cd pati-pet-care
+    git clone https://github.com/YOUR_USERNAME/YOUR_REPO.git
+    cd YOUR_REPO
 
 Install dependencies:
 
-npm install
+    npm install
+
+Create a file named .env in the project root and add your own Supabase values:
+
+    EXPO_PUBLIC_SUPABASE_URL=your-project-url
+    EXPO_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
 
 Start the Expo development server:
 
-npx expo start
+    npx expo start
 
-👩‍💻 Developer
+The .env file is not committed to the repository. Never share secret keys.
 
-Developed as an independent mobile application project.
+## Building
 
-⸻
+Android builds are made with EAS:
 
-Pati – Making pet care easier, one paw at a time. 🐾
+    eas build -p android --profile preview
+    eas build -p android --profile production
+
+The preview profile creates an APK for testing. The production profile creates an AAB for Google Play.
+
+## Project Status
+
+DostiGo is in closed testing on Google Play. Next steps: AI assistant, English language support, ads, Premium subscriptions and the store.
+
+## Legal
+
+Privacy policy, terms of use, refund policy and distance sales agreement are on the website: https://dostigo.netlify.app
+
+## Developer
+
+Developed by Sıla Sami as an independent mobile app project.
+Contact: sila.sami@outlook.com
+
+---
+
+DostiGo – Making pet care easier, one paw at a time. 🐾
