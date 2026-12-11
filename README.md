@@ -41,8 +41,8 @@ Google Play: closed testing in progress
 
 Clone the repository:
 
-    git clone https://github.com/YOUR_USERNAME/YOUR_REPO.git
-    cd YOUR_REPO
+    git clone https://github.com/silasami799/pati.git
+cd pati
 
 Install dependencies:
 
